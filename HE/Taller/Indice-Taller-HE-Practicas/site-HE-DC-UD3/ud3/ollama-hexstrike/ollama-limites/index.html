@@ -1,0 +1,1541 @@
+
+<!doctype html>
+<html lang="gl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../ollama-hexstrike-instalacion/">
+      
+      
+        <link rel="next" href="../../practicas-taller/indice-practica-bruteforce-dvwa/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Límites do modelo local (Ollama) - Hacking Ético - Documentación Complementaria UD3 - O hacking ético nas aplicacións web</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/custom.css">
+    
+      <link rel="stylesheet" href="../../../css/opera.css">
+    
+      <link rel="stylesheet" href="../../../css/print.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#limites-e-consideracions-do-modelo-local-ollama" class="md-skip">
+          Ir ao contido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeceira">
+    <a href="../../.." title="Hacking Ético - Documentación Complementaria UD3 - O hacking ético nas aplicacións web" class="md-header__button md-logo" aria-label="Hacking Ético - Documentación Complementaria UD3 - O hacking ético nas aplicacións web" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hacking Ético - Documentación Complementaria UD3 - O hacking ético nas aplicacións web
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Límites do modelo local (Ollama)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Cambiar a modo normal"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo normal" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Procura" placeholder="Procura" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Procurar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando procura
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Pestanas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  De interese
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../apuntamentos/hexstrike-instalacion/" class="md-tabs__link">
+          
+  
+  
+  Apuntamentos
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../practicas-taller/indice-practica-bruteforce-dvwa/" class="md-tabs__link">
+          
+  
+  
+  Prácticas Taller
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Hacking Ético - Documentación Complementaria UD3 - O hacking ético nas aplicacións web" class="md-nav__button md-logo" aria-label="Hacking Ético - Documentación Complementaria UD3 - O hacking ético nas aplicacións web" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Hacking Ético - Documentación Complementaria UD3 - O hacking ético nas aplicacións web
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    De interese
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apuntamentos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Apuntamentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ferramentas de Laboratorio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ferramentas de Laboratorio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../apuntamentos/hexstrike-instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HexStrike AI + Claude Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../apuntamentos/claude-limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Límites de uso de Claude
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ollama-hexstrike-instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HexStrike AI + Ollama (OpenCode)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Límites do modelo local (Ollama)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Límites do modelo local (Ollama)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Táboa de contidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Táboa de contidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a-boa-noticia-non-hai-limite-de-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A boa noticia: non hai límite de tokens
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limite-1-o-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Límite 1 — O hardware
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Límite 1 — O hardware">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#axustes-de-ollama-para-non-saturar-a-maquina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Axustes de Ollama para non saturar a máquina
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limite-2-a-xanela-de-contexto-num_ctx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Límite 2 — A xanela de contexto (num_ctx)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limite-3-a-capacidade-e-consistencia-do-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Límite 3 — A capacidade e consistencia do modelo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Límite 3 — A capacidade e consistencia do modelo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#como-compensar-a-menor-capacidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como compensar a menor capacidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consellos-para-optimizar-o-uso-nas-practicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consellos para optimizar o uso nas prácticas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#informacion-adicional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Información adicional
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prácticas Taller
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prácticas Taller
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brute Force
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Brute Force
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practicas-taller/indice-practica-bruteforce-dvwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Índice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practicas-taller/practica1a-bruteforce-manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sen IA — Con hydra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_3" id="__nav_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Con IA — Claude Code + HexStrike
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Con IA — Claude Code + HexStrike
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practicas-taller/practica1b-bruteforce-hexstrike/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practicas-taller/dvwa_brute_force_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_4" id="__nav_3_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Con IA — OpenCode + Ollama + HexStrike
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Con IA — OpenCode + Ollama + HexStrike
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practica-bruteforce-ollama-hexstrike/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Práctica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dvwa_brute_force_report_ollama/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Informe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Táboa de contidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Táboa de contidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a-boa-noticia-non-hai-limite-de-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A boa noticia: non hai límite de tokens
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limite-1-o-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Límite 1 — O hardware
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Límite 1 — O hardware">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#axustes-de-ollama-para-non-saturar-a-maquina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Axustes de Ollama para non saturar a máquina
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limite-2-a-xanela-de-contexto-num_ctx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Límite 2 — A xanela de contexto (num_ctx)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limite-3-a-capacidade-e-consistencia-do-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Límite 3 — A capacidade e consistencia do modelo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Límite 3 — A capacidade e consistencia do modelo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#como-compensar-a-menor-capacidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como compensar a menor capacidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consellos-para-optimizar-o-uso-nas-practicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consellos para optimizar o uso nas prácticas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#informacion-adicional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Información adicional
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="limites-e-consideracions-do-modelo-local-ollama">Límites e Consideracións do Modelo Local (Ollama)</h1>
+<div class="admonition info">
+<p class="admonition-title">Sección</p>
+<p><strong>Categoría:</strong> Apuntamentos — Ferramentas de Laboratorio<br />
+<strong>Aplicable a:</strong> Todas as prácticas con HexStrike AI + Ollama  </p>
+</div>
+<hr />
+<h2 id="a-boa-noticia-non-hai-limite-de-tokens">A boa noticia: non hai límite de tokens</h2>
+<p>A diferenza de Claude Code (ver <a href="../../apuntamentos/claude-limits/" target="_blank">Límites de uso de Claude</a>), cun modelo <strong>local servido por Ollama</strong> <strong>non hai ventás de 5 horas, nin límites semanais, nin conta de pago</strong>. Podes lanzar tantos prompts e tantas chamadas a ferramentas como queiras: o modelo é teu e corre na túa máquina.</p>
+<p>O límite real xa non é a <strong>cota</strong>, senón o teu <strong>hardware</strong> e a <strong>capacidade do modelo</strong>. Esta sección explica eses dous límites e como convivir con eles nas prácticas.</p>
+<table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Claude Code (nube)</th>
+<th>Ollama (local)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Límite de uso</strong></td>
+<td>ventás de 5 h + límites semanais</td>
+<td>só o teu hardware</td>
+</tr>
+<tr>
+<td><strong>Os datos</strong></td>
+<td>saen da túa máquina</td>
+<td><strong>non saen</strong></td>
+</tr>
+<tr>
+<td><strong>Capacidade do modelo</strong></td>
+<td>moi alta</td>
+<td>media, variable</td>
+</tr>
+<tr>
+<td><strong>Velocidade</strong></td>
+<td>alta</td>
+<td>tanta coma a túa GPU/CPU</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="limite-1-o-hardware">Límite 1 — O hardware</h2>
+<p>Canto maior o modelo, máis memoria e máis cálculo precisa (concepto da UD1 de HE: <a href="https://ricardofc.github.io/repoEDU-CCbySA/HE/Taller/Indice-Taller-HE-Practicas/site-HE-UD1/ud1/apuntamentos/ollama/#que-significa-3b-8b-parametros-dun-modelo" target="_blank">«Que significa "3B", "8B"»</a>). Para HexStrike, que encadea moitas chamadas a ferramentas, a velocidade nótase máis que nun chat normal.</p>
+<table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Base</th>
+<th style="text-align: center;">Tamaño</th>
+<th style="text-align: center;">VRAM/RAM cómoda</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qwen2.5-7b-ctx16k</code></td>
+<td><code>qwen2.5:7b</code></td>
+<td style="text-align: center;">~4,7 GB</td>
+<td style="text-align: center;">8 GB VRAM</td>
+<td><strong>Recomendado por defecto</strong> (sen "thinking")</td>
+</tr>
+<tr>
+<td><code>qwen3.6-35b-a3b-ctx32k</code></td>
+<td><code>qwen3.6:35b-a3b</code></td>
+<td style="text-align: center;">MoE 35B / 3B activos</td>
+<td style="text-align: center;">GPU potente</td>
+<td>Alternativa máis potente (razoamento)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Regra práctica</p>
+<ul>
+<li><strong>Tes GPU con 8 GB de VRAM:</strong> usa o recomendado <code>qwen2.5-7b-ctx16k</code> (rápido e predicible, sen fase de "thinking").</li>
+<li><strong>Tes unha GPU máis potente e queres máis capacidade:</strong> usa <code>qwen3.6-35b-a3b-ctx32k</code> co prompt ben encadrado (ver a práctica).</li>
+<li><strong>O factor decisivo non é só o modelo:</strong> limita as ferramentas expostas (bloque <code>tools</code> do <code>opencode.json</code>). Un modelo local rompe se ve as 75+ de HexStrike.</li>
+</ul>
+</div>
+<h3 id="axustes-de-ollama-para-non-saturar-a-maquina">Axustes de Ollama para non saturar a máquina</h3>
+<p>Nunha máquina modesta, limita canto carga Ollama á vez (variables xa vistas na UD1):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OLLAMA_NUM_PARALLEL</span><span class="o">=</span><span class="m">1</span><span class="w">       </span><span class="c1"># unha petición á vez</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OLLAMA_MAX_LOADED_MODELS</span><span class="o">=</span><span class="m">1</span><span class="w">  </span><span class="c1"># un só modelo en memoria</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OLLAMA_KEEP_ALIVE</span><span class="o">=</span>5m<span class="w">        </span><span class="c1"># descarga o modelo tras 5 min de inactividade</span>
+</span></code></pre></div>
+<hr />
+<h2 id="limite-2-a-xanela-de-contexto-num_ctx">Límite 2 — A xanela de contexto (<code>num_ctx</code>)</h2>
+<p>É o límite <strong>máis importante e menos obvio</strong> ao traballar con HexStrike en local. HexStrike expón máis de 100 ferramentas; cada descrición ocupa espazo no contexto. Se o contexto é pequeno, o modelo queda sen sitio e <strong>ignora as ferramentas</strong>, comportándose como un chat.</p>
+<p>O contexto non é gratuíto: a caché KV crece coa memoria. Hai que atopar o equilibrio entre "ver" as ferramentas e non esgotar a RAM.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><code>num_ctx</code></th>
+<th>Comportamento con HexStrike</th>
+<th>Memoria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>4096</code> (por defecto)</td>
+<td>O modelo adoita <strong>non ver</strong> as ferramentas. Falla</td>
+<td>Mínima</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>8192</code></td>
+<td>Funciona, e <strong>colle en CPU con 8 GB de RAM</strong></td>
+<td>Moderada</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>16384</code></td>
+<td><strong>Modelo recomendado 7B</strong> (<code>qwen2.5-7b-ctx16k</code>); cabe en GPU de 8 GB</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>32768</code></td>
+<td><strong>Alternativa 35B</strong> (<code>qwen3.6-35b-a3b-ctx32k</code>); corre en RAM/CPU, precisa ≥16 GB de RAM</td>
+<td>Moi alta</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Sen GPU e con 8 GB de RAM: usa 8192</p>
+<p>Nunha VM de Kali <strong>sen GPU e con 8 GB de RAM</strong>, un <code>num_ctx</code> moi alto (p. ex. 32768) nun modelo de 7–8B <strong>non colle</strong>: Ollama morre por OOM nada máis cargar o modelo (<code>journalctl -u ollama</code> → <code>oom-kill</code>) e OpenCode dá <code>ECONNRESET</code>. Para ese hardware, <code>num_ctx 8192</code> (ou <code>4096</code> se aínda así peta). Para máis contexto, sobe a RAM da VM ou usa GPU.</p>
+</div>
+<p>Por iso no <a href="../ollama-hexstrike-instalacion/" target="_blank">Paso 4 da instalación</a> creamos o modelo cun <code>num_ctx</code> <strong>axustado á RAM</strong> (16384 en GPU de 8 GB; 8192 ou 4096 sen GPU) mediante o Modelfile.</p>
+<div class="admonition warning">
+<p class="admonition-title">Síntoma típico</p>
+<p>Se o modelo responde <em>"para facer un ataque de forza bruta usarías hydra..."</em> en vez de <strong>lanzar</strong> a ferramenta, case sempre é por <code>num_ctx</code> baixo (ou por un modelo sen soporte de ferramentas).</p>
+</div>
+<hr />
+<h2 id="limite-3-a-capacidade-e-consistencia-do-modelo">Límite 3 — A capacidade e consistencia do modelo</h2>
+<p>Un modelo local de 8B é moito menos capaz que Claude. Na práctica, isto tradúcese en:</p>
+<ul>
+<li><strong>Máis erros de planificación.</strong> Pode esquecer un paso (por exemplo, obter o token CSRF antes do POST), repetir unha acción ou interpretar mal un resultado.</li>
+<li><strong>Menos consistencia.</strong> O mesmo prompt pode dar resultados distintos en execucións diferentes.</li>
+<li><strong>Sensibilidade á "sobrecarga" de ferramentas.</strong> Con moitas ferramentas MCP á vista, pode escoller unha inadecuada.</li>
+<li><strong>Alucinacións.</strong> Igual que calquera modelo (como se viu na UD1), pode afirmar con seguridade algo falso.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Verifica sempre</p>
+<p>Esta é a regra de ouro da UD1 e aplícase aínda máis cun modelo local: <strong>nunca des por bo</strong> un comando, un exploit ou unha interpretación sen comprobalo ti. Nas prácticas verás que ás veces hai que <strong>reformular o prompt</strong> ou <strong>guiar</strong> o modelo paso a paso. Iso forma parte do aprendizaxe: entender que fai o axente por dentro.</p>
+</div>
+<h3 id="como-compensar-a-menor-capacidade">Como compensar a menor capacidade</h3>
+<table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O modelo salta pasos</td>
+<td>Prompts <strong>moi explícitos</strong>, enumerando os pasos un a un</td>
+</tr>
+<tr>
+<td>Escolle a ferramenta errada</td>
+<td>Indicar no prompt a ferramenta ou o enfoque concreto</td>
+</tr>
+<tr>
+<td>Se "perde" en conversas longas</td>
+<td>Iniciar unha sesión nova para cada nivel/tarefa</td>
+</tr>
+<tr>
+<td>Resultados inconsistentes</td>
+<td><code>temperature 0</code> no Modelfile (é o valor recomendado)</td>
+</tr>
+<tr>
+<td>Vai moi lento</td>
+<td>Modelo máis pequeno, wordlist máis curta nas probas, ou GPU</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="consellos-para-optimizar-o-uso-nas-practicas">Consellos para optimizar o uso nas prácticas</h2>
+<p><strong>Boas prácticas:</strong></p>
+<ul>
+<li><strong>Un modelo con ferramentas e contexto suficiente:</strong> <code>qwen2.5-7b-ctx16k</code> (baseado en <code>qwen2.5:7b</code>, <code>num_ctx</code> 16384 en GPU; 8192 sen GPU), e o <strong>filtro de ferramentas</strong> activo.</li>
+<li><strong>Prompts directos e paso a paso:</strong> o modelo local agradece instrucións detalladas máis que Claude.</li>
+<li><strong>Sesión nova por cada nivel</strong> de DVWA, para non arrastrar historial que consome contexto.</li>
+<li><strong>Mide antes de atacar:</strong> proba primeiro con poucos contrasinais para verificar que o fluxo funciona, e só despois lanza a wordlist completa.</li>
+<li><strong>Ten a man a comparación:</strong> o obxectivo didáctico non é "gañarlle a Claude", senón entender que o <strong>mesmo</strong> HexStrike funciona cun cerebro local, mantendo os datos na túa máquina.</li>
+</ul>
+<hr />
+<h2 id="informacion-adicional">Información adicional</h2>
+<ul>
+<li><a href="https://docs.ollama.com/cli" target="_blank">Ollama — Referencia de comandos CLI</a></li>
+<li><a href="https://docs.ollama.com/capabilities/tool-calling" target="_blank">Ollama — Tool calling</a></li>
+<li><a href="https://ricardofc.github.io/repoEDU-CCbySA/HE/Taller/Indice-Taller-HE-Practicas/site-HE-UD1/ud1/apuntamentos/ollama/#modelos-de-ia-locais-ollama-soberania-de-datos" target="_blank">Documentación da UD1 de HE — «Modelos de IA locais (Ollama): soberanía de datos»</a></li>
+<li><a href="https://github.com/0x4m4/hexstrike-ai" target="_blank">HexStrike AI — Repositorio oficial</a></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Información cambiante</p>
+<p>Os modelos locais evolucionan rápido. Consulta os <em>leaderboards</em> citados na <a href="https://ricardofc.github.io/repoEDU-CCbySA/HE/Taller/Indice-Taller-HE-Practicas/site-HE-UD1/ud1/apuntamentos/ollama/" target="_blank">UD1</a> (LMArena, Artificial Analysis) para ver que modelos pequenos con soporte de ferramentas renden mellor en cada momento.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver ao principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy", "content.code.select", "content.code.annotate", "navigation.tabs", "navigation.tabs.sticky", "navigation.top"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado no cortapapeis", "clipboard.copy": "Copiar no cortapapeis", "search.result.more.one": "1 m\u00e1is nesta p\u00e1xina", "search.result.more.other": "# m\u00e1is nesta p\u00e1xina", "search.result.none": "Sen resultados", "search.result.one": "1 resultado atopado", "search.result.other": "# resultados atopados", "search.result.placeholder": "Insira un termo", "search.result.term.missing": "Falta", "select.version": "Seleccionar version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../js/medium-zoom.min.js"></script>
+      
+        <script src="../../../js/opera.js"></script>
+      
+        <script src="../../../js/zoom.js"></script>
+      
+    
+  </body>
+</html>

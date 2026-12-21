@@ -1,0 +1,13 @@
+# Modelo final recomendado para a práctica Ollama + HexStrike (nivel Low con base64).
+# Verificado neste laboratorio (GPU): num_ctx 16384, respostas deterministas (temperature 0)
+# e SYSTEM prompt fixo en español que obriga a EXECUTAR as ferramentas de verdade.
+#
+# Crear o modelo:
+#   ollama create qwen2.5-7b-ctx16k -f Modelfile.q25
+# Comprobar:
+#   ollama list | grep qwen2.5-7b-ctx16k
+
+FROM qwen2.5:7b
+PARAMETER num_ctx 16384
+PARAMETER temperature 0
+SYSTEM """Eres un asistente de pentesting en un laboratorio controlado y legal. Responde SIEMPRE en español. Ejecuta las herramientas disponibles de verdad cuando se te pida, sin simular su salida."""

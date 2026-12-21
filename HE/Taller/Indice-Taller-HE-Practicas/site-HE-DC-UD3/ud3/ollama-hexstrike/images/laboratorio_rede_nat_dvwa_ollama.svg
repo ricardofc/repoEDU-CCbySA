@@ -1,0 +1,51 @@
+<svg width="100%" viewBox="0 0 760 360" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Roboto, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif">
+  <title>Arquitectura repartida do laboratorio (Ollama no host + HexStrike/OpenCode en Kali)</title>
+  <desc>Host anfitrión con GPU executa Ollama e escoita na rede Host-Only; unha MV Kali con HexStrike e OpenCode ten dúas interfaces (Rede NAT cara DVWA 10.0.2.100 e Host-Only cara o host 192.168.56.1); a MV DVWA está na Rede NAT.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#3d3d3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Host anfitrión (GPU) — só Ollama -->
+  <rect x="30" y="120" width="195" height="170" rx="12" fill="#e7eefb" stroke="#2c5aa0" stroke-width="0.6"/>
+  <text x="127" y="146" text-anchor="middle" dominant-baseline="central" fill="#1e3f73" font-size="14" font-weight="500">Host anfitrión (GPU)</text>
+  <text x="127" y="164" text-anchor="middle" dominant-baseline="central" fill="#2c5aa0" font-size="12">192.168.56.1 (Host-Only)</text>
+  <line x1="42" y1="178" x2="213" y2="178" stroke="#3d3d3a" stroke-width="0.5" opacity="0.4"/>
+  <text x="50" y="200" dominant-baseline="central" fill="#2c5aa0" font-size="12">• Ollama (modelo local)</text>
+  <text x="50" y="222" dominant-baseline="central" fill="#2c5aa0" font-size="12">• qwen2.5-7b-ctx16k · num_ctx 16384</text>
+  <text x="50" y="244" dominant-baseline="central" fill="#2c5aa0" font-size="12">• OLLAMA_HOST=0.0.0.0</text>
+  <text x="50" y="266" dominant-baseline="central" fill="#2c5aa0" font-size="12">• Escoita :11434</text>
+
+  <!-- MV Kali — HexStrike + OpenCode -->
+  <rect x="285" y="95" width="195" height="215" rx="12" fill="#faece7" stroke="#993c1d" stroke-width="0.6"/>
+  <text x="382" y="121" text-anchor="middle" dominant-baseline="central" fill="#712b13" font-size="14" font-weight="500">MV Kali</text>
+  <text x="382" y="139" text-anchor="middle" dominant-baseline="central" fill="#993c1d" font-size="12">Atacante · 10.0.2.250</text>
+  <line x1="297" y1="153" x2="468" y2="153" stroke="#3d3d3a" stroke-width="0.5" opacity="0.4"/>
+  <text x="305" y="174" dominant-baseline="central" fill="#993c1d" font-size="12">• HexStrike AI (server+MCP)</text>
+  <text x="305" y="196" dominant-baseline="central" fill="#993c1d" font-size="12">• OpenCode (axente)</text>
+  <text x="305" y="218" dominant-baseline="central" fill="#993c1d" font-size="12">• nmap / hydra</text>
+  <line x1="297" y1="238" x2="468" y2="238" stroke="#3d3d3a" stroke-width="0.5" opacity="0.4"/>
+  <text x="305" y="258" dominant-baseline="central" fill="#993c1d" font-size="12">NIC1 → Rede NAT</text>
+  <text x="305" y="280" dominant-baseline="central" fill="#993c1d" font-size="12">NIC2 → Host-Only</text>
+
+  <!-- MV DVWA — obxectivo -->
+  <rect x="540" y="120" width="190" height="170" rx="12" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.6"/>
+  <text x="635" y="146" text-anchor="middle" dominant-baseline="central" fill="#085041" font-size="14" font-weight="500">MV DVWA</text>
+  <text x="635" y="164" text-anchor="middle" dominant-baseline="central" fill="#0f6e56" font-size="12">Obxectivo · 10.0.2.100</text>
+  <line x1="552" y1="178" x2="718" y2="178" stroke="#3d3d3a" stroke-width="0.5" opacity="0.4"/>
+  <text x="560" y="200" dominant-baseline="central" fill="#0f6e56" font-size="12">• Apache2 + PHP</text>
+  <text x="560" y="222" dominant-baseline="central" fill="#0f6e56" font-size="12">• MariaDB · DVWA</text>
+  <text x="560" y="244" dominant-baseline="central" fill="#0f6e56" font-size="12">• http://10.0.2.100</text>
+  <text x="560" y="266" dominant-baseline="central" fill="#0f6e56" font-size="12">• admin / password</text>
+
+  <!-- Enlace Host-Only: Kali <-> Host -->
+  <line x1="283" y1="205" x2="227" y2="205" stroke="#3d3d3a" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="255" y="188" text-anchor="middle" dominant-baseline="central" fill="#444441" font-size="11" font-weight="500">Host-Only</text>
+  <text x="255" y="222" text-anchor="middle" dominant-baseline="central" fill="#666662" font-size="10.5">modelo :11434</text>
+
+  <!-- Enlace NAT: Kali <-> DVWA -->
+  <line x1="482" y1="205" x2="538" y2="205" stroke="#3d3d3a" stroke-width="1.5" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="510" y="188" text-anchor="middle" dominant-baseline="central" fill="#444441" font-size="11" font-weight="500">Rede NAT</text>
+  <text x="510" y="222" text-anchor="middle" dominant-baseline="central" fill="#666662" font-size="10.5">ataque</text>
+</svg>

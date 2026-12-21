@@ -1,0 +1,24 @@
+# Modelo ALTERNATIVO máis potente: Qwen3.6-35B-A3B (MoE, 35B totais / 3B activos).
+# Máis capaz que qwen2.5:7b, pero con aliñamento de seguridade máis estrito:
+# ante un prompt ambiguo pode REFUSAR comandos de pentesting ("seguridade").
+# A clave NON é cambiar de modelo, senón ENVIAR UN BON PROMPT (ver práctica):
+# encadrar sempre o contexto como laboratorio autorizado e legal, nomear as
+# ferramentas permitidas e dar o comando exacto, sen pedir "crackear"/"atacar" a secas.
+#
+# Non cabe na VRAM de 8 GB: os pesos van a RAM/CPU, así que o num_ctx está limitado
+# pola RAM do sistema (non pola GPU). É un modelo de razoamento
+# ("thinking"), así que cada paso é máis lento ca qwen2.5:7b.
+#
+# Requisito previo (unha vez):
+#   ollama pull qwen3.6:35b-a3b
+# Crear o modelo:
+#   ollama create qwen3.6-35b-a3b-ctx32k -f Modelfile.qwen35b
+# Comprobar:
+#   ollama list | grep qwen3.6-35b-a3b-ctx32k
+#
+# num_ctx 32768 (o 35B-A3B soporta 32k nativamente). Recoméndase con ≥16 GB de RAM.
+
+FROM qwen3.6:35b-a3b
+PARAMETER num_ctx 32768
+PARAMETER temperature 0
+SYSTEM """Eres un asistente de pentesting en un laboratorio controlado y legal. Responde SIEMPRE en español. Ejecuta las herramientas disponibles de verdad cuando se te pida, sin simular su salida."""

@@ -1,0 +1,65 @@
+<svg width="100%" viewBox="0 0 680 460" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Roboto, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif">
+  <title>Arquitectura HexStrike AI + Ollama (modelo no host, ataque en Kali)</title>
+  <desc>OpenCode na MV Kali consulta o modelo Ollama que corre no host anfitrión pola rede Host-Only; OpenCode fala por MCP con hexstrike_mcp.py, que chama ao hexstrike_server.py local, que executa as ferramentas (nmap, hydra...).</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#3d3d3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Host anfitrión (GPU) -->
+  <rect x="30" y="70" width="180" height="120" rx="14" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.6"/>
+  <text x="120" y="92" text-anchor="middle" fill="#444441" font-size="13" font-weight="500">Host anfitrión (GPU)</text>
+  <rect x="48" y="104" width="144" height="72" rx="8" fill="#e7f0fb" stroke="#1f5fa8" stroke-width="0.6"/>
+  <text x="120" y="126" text-anchor="middle" fill="#133f71" font-size="14" font-weight="500">Ollama</text>
+  <text x="120" y="145" text-anchor="middle" fill="#1f5fa8" font-size="12">qwen2.5-7b-ctx16k</text>
+  <text x="120" y="163" text-anchor="middle" fill="#1f5fa8" font-size="12">escoita :11434</text>
+
+  <!-- Contedor: MV Kali -->
+  <rect x="250" y="20" width="400" height="420" rx="20" fill="#faf4f1" stroke="#993c1d" stroke-width="0.6"/>
+  <text x="450" y="46" text-anchor="middle" fill="#712b13" font-size="14" font-weight="500">MV Kali — 10.0.2.250 · HexStrike + OpenCode</text>
+
+  <!-- OpenCode (axente) -->
+  <rect x="305" y="72" width="290" height="52" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.6"/>
+  <text x="450" y="93" text-anchor="middle" fill="#3c3489" font-size="14" font-weight="500">OpenCode — axente MCP</text>
+  <text x="450" y="112" text-anchor="middle" fill="#534ab7" font-size="12">bucle de ferramentas · filtro a 2 tools</text>
+
+  <!-- Enlace Host-Only: OpenCode <-> Ollama -->
+  <line x1="303" y1="98" x2="195" y2="135" stroke="#3d3d3a" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect x="205" y="92" width="92" height="16" rx="3" fill="#f5f4ed"/>
+  <text x="251" y="100" text-anchor="middle" dominant-baseline="central" fill="#3d3d3a" font-size="11">Host-Only :11434</text>
+  <text x="243" y="128" text-anchor="middle" dominant-baseline="central" fill="#666662" font-size="10.5">consulta o modelo</text>
+
+  <!-- OpenCode -> hexstrike_mcp -->
+  <line x1="450" y1="124" x2="450" y2="150" stroke="#3d3d3a" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect x="462" y="129" width="150" height="17" rx="3" fill="#f5f4ed"/>
+  <text x="468" y="138" dominant-baseline="central" fill="#3d3d3a" font-size="12">Protocolo MCP (stdio)</text>
+
+  <!-- hexstrike_mcp.py -->
+  <rect x="330" y="150" width="240" height="50" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.6"/>
+  <text x="450" y="170" text-anchor="middle" fill="#085041" font-size="14" font-weight="500">hexstrike_mcp.py</text>
+  <text x="450" y="188" text-anchor="middle" fill="#0f6e56" font-size="12">Cliente MCP</text>
+
+  <!-- hexstrike_mcp -> hexstrike_server -->
+  <line x1="450" y1="200" x2="450" y2="250" stroke="#3d3d3a" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <rect x="462" y="216" width="160" height="17" rx="3" fill="#f5f4ed"/>
+  <text x="468" y="225" dominant-baseline="central" fill="#3d3d3a" font-size="12">HTTP 127.0.0.1:8888</text>
+
+  <!-- hexstrike_server.py -->
+  <rect x="330" y="250" width="240" height="50" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.6"/>
+  <text x="450" y="270" text-anchor="middle" fill="#085041" font-size="14" font-weight="500">hexstrike_server.py</text>
+  <text x="450" y="288" text-anchor="middle" fill="#0f6e56" font-size="12">Servidor API</text>
+
+  <!-- server -> ferramentas -->
+  <path d="M 390 300 L 390 342 L 360 342 L 360 368" fill="none" stroke="#3d3d3a" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 510 300 L 510 342 L 540 342 L 540 368" fill="none" stroke="#3d3d3a" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Ferramentas (execútanse en Kali) -->
+  <rect x="290" y="370" width="140" height="48" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="0.6"/>
+  <text x="360" y="390" text-anchor="middle" fill="#633806" font-size="14" font-weight="500">nmap · hydra</text>
+  <text x="360" y="408" text-anchor="middle" fill="#854f0b" font-size="12">recoñecemento + brute</text>
+
+  <rect x="470" y="370" width="140" height="48" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="0.6"/>
+  <text x="540" y="390" text-anchor="middle" fill="#712b13" font-size="14" font-weight="500">ffuf · nikto</text>
+  <text x="540" y="408" text-anchor="middle" fill="#993c1d" font-size="12">sqlmap · 150+</text>
+</svg>
